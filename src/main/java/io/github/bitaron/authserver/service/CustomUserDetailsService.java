@@ -1,6 +1,7 @@
 package io.github.bitaron.authserver.service;
 
-import io.github.bitaron.authserver.entity.*;
+import io.github.bitaron.authserver.entity.custom.AuthUser;
+import io.github.bitaron.authserver.entity.custom.AuthUserRole;
 import io.github.bitaron.authserver.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -82,4 +83,5 @@ public class CustomUserDetailsService implements UserDetailsService {
             .disabled(false)
             .build();
     }
+
 }

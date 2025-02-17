@@ -1,6 +1,6 @@
 package io.github.bitaron.authserver.repository;
 
-import io.github.bitaron.authserver.entity.AuthorizationConsent;
+import io.github.bitaron.authserver.entity.core.AuthorizationConsent;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

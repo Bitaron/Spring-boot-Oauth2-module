@@ -11,7 +11,7 @@ import com.fasterxml.jackson.databind.Module;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 
-import io.github.bitaron.authserver.entity.Authorization;
+import io.github.bitaron.authserver.entity.core.Authorization;
 import io.github.bitaron.authserver.repository.AuthorizationRepository;
 import org.springframework.dao.DataRetrievalFailureException;
 import org.springframework.security.jackson2.SecurityJackson2Modules;

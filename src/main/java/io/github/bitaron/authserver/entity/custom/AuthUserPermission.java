@@ -1,4 +1,4 @@
-package io.github.bitaron.authserver.entity;
+package io.github.bitaron.authserver.entity.custom;
 
 
 
@@ -8,8 +8,8 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-@Table(name = "auth_user_restricted_permission")
-public class AuthUserRestrictedPermission {
+@Table(name = "auth_user_has_permission")
+public class AuthUserPermission {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

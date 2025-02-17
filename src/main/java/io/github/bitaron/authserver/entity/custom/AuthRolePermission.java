@@ -1,5 +1,4 @@
-package io.github.bitaron.authserver.entity;
-
+package io.github.bitaron.authserver.entity.custom;
 
 
 import jakarta.persistence.*;
@@ -8,15 +7,15 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-@Table(name = "auth_user_has_permission")
-public class AuthUserPermission {
+@Table(name = "auth_role_has_permission")
+public class AuthRolePermission {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @ManyToOne
-    @JoinColumn(name = "user_id")
-    private AuthUser user;
+    @JoinColumn(name = "role_id")
+    private AuthRole role;
 
     @ManyToOne
     @JoinColumn(name = "permission_id")

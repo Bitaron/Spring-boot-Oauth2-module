@@ -3,7 +3,7 @@ package io.github.bitaron.authserver.service;
 import java.util.HashSet;
 import java.util.Set;
 
-import io.github.bitaron.authserver.entity.AuthorizationConsent;
+import io.github.bitaron.authserver.entity.core.AuthorizationConsent;
 import io.github.bitaron.authserver.repository.AuthorizationConsentRepository;
 
 import org.springframework.dao.DataRetrievalFailureException;

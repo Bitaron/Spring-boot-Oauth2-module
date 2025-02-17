@@ -1,4 +1,4 @@
-package io.github.bitaron.authserver.entity;
+package io.github.bitaron.authserver.entity.custom;
 
 
 import jakarta.persistence.*;

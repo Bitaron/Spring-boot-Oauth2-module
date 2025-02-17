@@ -1,6 +1,6 @@
 package io.github.bitaron.authserver.repository;
 
-import io.github.bitaron.authserver.entity.Authorization;
+import io.github.bitaron.authserver.entity.core.Authorization;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

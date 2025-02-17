@@ -1,4 +1,4 @@
-package io.github.bitaron.authserver.entity;
+package io.github.bitaron.authserver.entity.core;
 
 import java.io.Serializable;
 import java.util.Objects;

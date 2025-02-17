@@ -1,6 +1,6 @@
 package io.github.bitaron.authserver.repository;
 
-import io.github.bitaron.authserver.entity.AuthUser;
+import io.github.bitaron.authserver.entity.custom.AuthUser;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
