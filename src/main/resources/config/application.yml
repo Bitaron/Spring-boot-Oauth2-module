@@ -1,3 +1,15 @@
-config:
-  common:
-    eureka_port: 8761
+central:
+  eureka:
+    port: 8761
+    client:
+      service-url:
+        defaultZone: http://localhost:8761/eureka/
+    instance:
+        hostname: localhost
+
+  auth-server:
+    own:
+      issuer-url: http://auth-server:9000
+      username-claim : $.name
+      authorities:
+        path: $.roles
