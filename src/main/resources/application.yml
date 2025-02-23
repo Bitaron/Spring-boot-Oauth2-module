@@ -7,7 +7,7 @@ spring:
     import: optional:configserver:http://localhost:8888
 
 server:
-  port: ${config.common.eureka_port}
+  port: ${central.eureka.port}
 
 eureka:
   client:
