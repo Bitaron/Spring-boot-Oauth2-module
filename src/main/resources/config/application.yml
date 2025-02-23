@@ -1,0 +1,3 @@
+config:
+  common:
+    eureka_port: 8761
