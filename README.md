@@ -1,0 +1,1 @@
+This is spring boot oauth2 platform
