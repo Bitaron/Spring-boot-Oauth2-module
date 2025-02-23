@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Home</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            max-width: 800px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            text-align: center;
+        }
+        .login-container {
+            margin-top: 50px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .login-button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .login-button:hover {
+            background-color: #45a049;
+        }
+        .token-section { 
+            background-color: #f4f4f4; 
+            border: 1px solid #ddd; 
+            padding: 10px; 
+            margin-bottom: 15px; 
+            word-wrap: break-word; 
+            text-align: left;
+        }
+        #loading { 
+            display: none; 
+            margin-top: 20px;
+        }
+        #tokenSection, #serviceRequestsSection {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div th:if="${!authenticated}" id="unauthenticatedSection" class="login-container">
+        <h1>Welcome to the Application</h1>
+        <p>Please log in to access your account</p>
+        <button class="login-button" onclick="initiateLogin()">Login with OAuth2</button>
+    </div>
+
+    <div id="loading">Loading...</div>
+
+    <div th:if="${authenticated}" id="authenticatedSection">
+        <h1>Welcome, <span th:text="${username}">User</span>!</h1>
+        <h1>Email, <span th:text="${email}">User</span>!</h1>
+        <h1>Id token, <span th:text="${idToken}">User</span>!</h1>
+        <h1>Access token, <span th:text="${accessToken}">User</span>!</h1>
+        <h1>Refresh token, <span th:text="${refreshToken}">User</span>!</h1>
+        <p>Authority: <span th:text="${authority}">user@example.com</span></p>
+        <div >
+            <button onclick="fetchServiceRequests()">Call Admin Service</button>
+
+            <h2>Service Requests:</h2>
+            <pre id="service-requests"></pre>
+        </div>
+
+
+    </div>
+
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+        function initiateLogin() {
+            document.getElementById('loading').style.display = 'block';
+            window.location.href = '/oauth2/authorization/auth-server';
+        }
+
+        function fetchServiceRequests() {
+            document.getElementById('service-requests').textContent = 'Loading...';
+            fetch('/admin-service/service-requests/list?start=0&limit=10')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('service-requests').textContent = data;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('service-requests').textContent = 'Error fetching service requests';
+                });
+        }
+
+        // Check for authentication errors
+        document.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('error')) {
+                console.error('Authentication error:', params.get('error'));
+                document.getElementById('loading').style.display = 'none';
+            }
+        });
+
+           /*]]>*/
+    </script>
+</body>
+</html>
