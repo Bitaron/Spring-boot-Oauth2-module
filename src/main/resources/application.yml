@@ -73,12 +73,16 @@ com:
   c4-soft:
     springaddons:
       oidc:
+        cors:
+          - path: http://localhost:3000
+            allowed-origin-patterns: "*"
         ops:
           - iss: ${auth0-issuer}
             username-claim: $.sub
             authorities:
               - path: $.roles.*
         client:
+          post-login-redirect-host: http://localhost:3000
           client-uri: http://localhost:8080
           security-matchers:
             - /admin-service/**
@@ -94,5 +98,8 @@ com:
             - /oauth2/**
             - /
             - /login-options/**
+          csrf: cookie-accessible-from-js
+          oauth2-redirections:
+              rp-initiated-logout: ACCEPTED
         resourceserver:
           permit-all:

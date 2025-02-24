@@ -27,7 +27,7 @@ import java.util.Map;
 
 import static org.springframework.security.oauth2.client.web.reactive.function.client.ServerOAuth2AuthorizedClientExchangeFilterFunction.oauth2AuthorizedClient;
 
-@Controller
+
 public class OAuth2LoginController {
 
     private final WebClient webClient;
@@ -37,19 +37,6 @@ public class OAuth2LoginController {
         this.webClient = webClientBuilder.build();
     }
 
-    @GetMapping("/")
-    public String home(Model model, @AuthenticationPrincipal OAuth2User principal,
-                       Authentication authentication    ) {
-        if (principal != null) {
-            model.addAttribute("authenticated", true);
-            model.addAttribute("username", principal.getName());
-            model.addAttribute("email", principal.getAttribute("email"));
-            model.addAttribute("idToken", principal.getAttributes());
-            model.addAttribute("authority", principal.getAuthorities());
-        } else {
-            model.addAttribute("authenticated", false);
-        }
-        return "home";
-    }
+
 
 }
